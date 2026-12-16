@@ -1,64 +1,59 @@
-﻿var order = new RepairOrder();
-order.Id = 1;
-order.DeviceName = "SICK Sensör";
+﻿
 
-Console.WriteLine("Başlangıç durumu: " + order.Status);
+var kart = new Kart();
+kart.Id = 1;
+kart.Marka = "Sick";
+Console.WriteLine("Başlangıç;" + kart.Durum);
 
-order.ChangeStatus(RepairStatus.InRepair);
-Console.WriteLine("Yeni durum: " + order.Status);
+kart.ChangeStatus(KartDurumu.Tamirde); 
+Console.WriteLine("İlk Durum: " + kart.Durum);
 
-
-try
+    try
 {
-    order.ChangeStatus(RepairStatus.Delivered);
+    kart.ChangeStatus(KartDurumu.Gönderildi);
 }
 catch (Exception ex)
 {
-    Console.WriteLine("Hata: " + ex.Message);
+    Console.WriteLine("Hata; " + ex.Message);
 }
 
-enum RepairStatus
+Console.WriteLine("Program Devam Ediyor.");
+
+enum KartDurumu
 {
-    Received,
-    InRepair,
-    Done,
-    Delivered,
+    Alındı,
+    Tamirde,
+    Hazır,
+    Gönderildi,
 
 }
-
-class RepairOrder
+class Kart
 {
     public int Id { get; set; }
+    public string Marka { get; set; } = "";
 
-    public string DeviceName { get; set; } = "";
-    public RepairStatus Status { get; set; }
-    public Priority Priority { get; set; }
-        
-        public void ChangeStatus(RepairStatus newStatus)
+    public KartDurumu Durum { get; set; }
+
+    public void ChangeStatus(KartDurumu newStatus)
     {
-        if (Status == RepairStatus.Received && newStatus == RepairStatus.InRepair)
+        if (Durum == KartDurumu.Alındı && newStatus == KartDurumu.Tamirde)
         {
-            Status = newStatus;
+            Durum = newStatus;
         }
-        else if (Status == RepairStatus.InRepair && newStatus == RepairStatus.Done)
+       else if (Durum == KartDurumu.Tamirde && newStatus == KartDurumu.Hazır)
+            {
+            Durum = newStatus;
+            }
+
+        else if (Durum == KartDurumu.Hazır && newStatus==KartDurumu.Gönderildi)
         {
-            Status = newStatus;
+            Durum = newStatus;
         }
-       else if (Status == RepairStatus.Done && newStatus == RepairStatus.Delivered)
-        {
-            Status = newStatus;
-        }
-       else 
+        else
         {
             throw new Exception("Bu geçiş yasak.");
         }
-
     }
-}
 
-    enum Priority
-{
-    High,
-    Medium,
-    Low,
+
 }
